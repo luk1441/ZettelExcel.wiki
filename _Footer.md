@@ -4,6 +4,4 @@
 
 -Keine gleichzeitige Bearbeitung durch mehrere Personen
 
--Keine automatische Hintergrundsynchronisation
-
 -Benutzeroberfläche in verschiedenen Sprachen 
