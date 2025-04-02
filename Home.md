@@ -1,1 +1,1 @@
-Welcome to the ZettelExcel wiki!
+Willkommen im ZettelExcel-Wiki!
