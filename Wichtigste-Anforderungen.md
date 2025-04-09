@@ -1,8 +1,9 @@
 ## 4 wichtigsten funktionale Anforderungen
-https://github.com/luk1441/ZettelExcel/issues/8
-#14
+1. https://github.com/luk1441/ZettelExcel/issues/8
+2. 
+
 
 ## wichtigste nicht-funktionale Anforderung
-
+1. 
 
 ## Nicht-Anforderungen
