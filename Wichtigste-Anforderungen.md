@@ -1,6 +1,7 @@
 ## funktionale Anforderungen
-1. [#FA-01: Zettelnummer Eingabe](https://github.com/luk1441/ZettelExcel/issues/2#issue-2949226925)
-2. 
+1. 
+2. [FA-12 Excel Tabellen in Tabellen konvertieren](https://github.com/luk1441/ZettelExcel/issues/21)
+3. 
 
 
 ## nicht-funktionale Anforderung
