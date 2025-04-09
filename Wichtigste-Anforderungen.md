@@ -8,4 +8,4 @@
 1. [NFA-03: Funktionalität mit frühestens Excel 2016](https://github.com/luk1441/ZettelExcel/issues/16)
 
 ## Nicht Anforderungen
-[Nicht Anforderungen](https://github.com/luk1441/ZettelExcel.wiki.git)
+[Nicht Anforderungen](https://github.com/luk1441/ZettelExcel/wiki/Nicht-Anforderungen)
