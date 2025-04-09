@@ -6,7 +6,7 @@
 
 
 ## nicht-funktionale Anforderung
-* [NFA-03: Funktionalität mit frühestens Excel 2016](https://github.com/luk1441/ZettelExcel/issues/16)
+* [NFA-04: Reaktionszeit auf Eingabe](https://github.com/luk1441/ZettelExcel/issues/28)
 
 ## Nicht Anforderungen
 * [Nicht Anforderungen](https://github.com/luk1441/ZettelExcel/wiki/Nicht-Anforderungen)
