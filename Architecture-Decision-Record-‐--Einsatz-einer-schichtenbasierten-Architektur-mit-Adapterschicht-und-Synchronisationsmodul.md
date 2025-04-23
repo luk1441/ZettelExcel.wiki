@@ -3,11 +3,8 @@ Die zu entwickelnde Software ZettelExcel soll Daten zwischen einem Zettelstore u
 
 ### 2. Bewertungskriterien
 - Wartbarkeit
-- Modularität
-- Erweiterbarkeit
-- Kopplung zu Fremdsystemen minimieren
+- Wiederverwendbarkeit
 - Testbarkeit
-- Nutzung bekannter Entwurfsmuster
 
 ### 3. Alternativen
 - Monolithische Architektur mit direkt eingebundenem Excel- und Zettelstore-Zugriff
