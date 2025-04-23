@@ -2,15 +2,12 @@
 - Wir verwenden eine schichtenbasierte Architektur (Layered Architecture), ergänzt durch eine Adapter-Schicht, um die Interoperabilität zwischen dem Zettelstore und Microsoft Excel zu ermöglichen. Zusätzlich kommt ein Synchronisationsmodul hinzu, das die Logik zur bidirektionalen Datenübertragung kapselt.
 
 ### Architekturschichten:
-- Application Layer (CLI) – nimmt Nutzerinteraktionen entgegen
-- Adapters (Zettelstore / Excel) – Schnittstellen zur Außenwelt
-- Synchronisation Layer – Business-Logik für Import/Export
-- Domain Layer – Datenstrukturen und Validierungen
-
-Zwei eigenständige CLI-Programme werden entwickelt:
-- Startsoftware: Exportiert Daten vom Zettelstore → Excel
-- Endsoftware: Importiert Excel-Daten → Zettelstore
-
+1. Präsentationsschicht         ← CLI: Nutzerinteraktion (main.py)
+            │ ruft auf
+2. Anwendungsschicht/Geschäftslogikschicht            ← Koordiniert den Ablauf der Aktionen
+                                                      ← Zentrale Logik: Konvertierungen, Validierung
+            │ kommuniziert mit
+4. Adapterschicht/IO-Schicht    ← Zugriff auf Excel-Dateien & Zettelstore-API
 
 ### UML-Komponenten-Diagramm (Beschreibung):
 
