@@ -16,7 +16,7 @@ Diagramm...
 
 
 
-## ### 2. Systemaufbau (Deployment & Komponenten)
+### 2. Systemaufbau (Deployment & Komponenten)
 1. Zettelstore (externes System)
 → Stellt über eine REST-API Tabelleninhalte zur Verfügung (Zettel, Inhalt, Metadaten)
 → Empfangsbereit für aktualisierte Daten via PUT/PATCH
