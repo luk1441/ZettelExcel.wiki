@@ -2,77 +2,82 @@ Architekturbeschreibung – ZettelExcel
 
 1. Ziel
 
-ZettelExcel überträgt Tabellen zwischen dem Zettelstore und Excel. Nutzer bearbeiten die Tabellen in Excel. Danach werden Änderungen in den Zettelstore zurückgeschrieben.
+ZettelExcel ist eine Anwendung zur Übertragung von Tabellen zwischen dem Zettelstore und Microsoft Excel. Nutzerinnen und Nutzer bearbeiten die Tabellen in einer vertrauten Umgebung (Excel). Änderungen können anschließend zurück in den Zettelstore gespeichert werden.
 
 2. Aufbau der Software (Architektur)
 
-Die Software besteht aus drei Teilen (Schichten). Jede Schicht hat eine Aufgabe.
+Die Software folgt einer klaren Drei-Schichten-Architektur. Jede Schicht übernimmt eine definierte Rolle im Ablauf.
 
 a) Präsentationsschicht
-Diese Schicht ist Excel.
-Nutzer sehen und ändern Tabellen in Excel.
+Diese Schicht besteht aus Microsoft Excel.
+Tabellen werden direkt in Excel geöffnet und bearbeitet.
+Es gibt keine eigene grafische Benutzeroberfläche.
 b) Verarbeitungsschicht
-Diese Schicht steuert den Ablauf.
-Sie besteht aus:
-SyncController: führt Import, Export, Synchronisation aus
-ZettelTransformer: wandelt Excel-Daten in das Format des Zettelstore und zurück
-ConflictResolver: prüft, ob es Unterschiede gibt
+Diese Schicht enthält die zentrale Logik der Anwendung.
+Sie steuert die Abläufe für Import, Export und Synchronisation.
+Sie besteht aus drei Hauptkomponenten:
+SyncController: steuert alle Abläufe
+ZettelTransformer: wandelt Excel-Daten in das Zettelstore-Format und umgekehrt
+ConflictResolver: erkennt und behandelt Konflikte zwischen Versionen
 c) Adaptersicht
-Diese Schicht verbindet die Software mit dem Zettelstore.
-Sie ruft die API des Zettelstore auf.
+Diese Schicht stellt die Verbindung zum Zettelstore her.
+Sie enthält die Komponente, die über die REST-API mit dem Server kommuniziert.
+Alle Zugriffe auf externe Daten laufen durch diese Schicht.
 3. Systemaufbau
 
 Bestandteile
 
-Name	Aufgabe
+Komponente	Aufgabe
 Excel	Anzeige und Bearbeitung von Tabellen
-ZettelExcel	Software, die Daten verarbeitet
-Zettelstore	Server, der Tabellen speichert
-Dateisystem	Speichert Excel-Dateien
-Verbindungen
-Excel ↔ ZettelExcel: Datei lesen und schreiben
-ZettelExcel ↔ Zettelstore: Daten senden und empfangen über HTTP
-4. Beschreibung der Komponenten
+ZettelExcel	Lokale Anwendung mit Import/Export-Logik
+Zettelstore	Server zur Speicherung der Zettel
+Dateisystem	Zwischenablage für Excel-Dateien
+Kommunikation
+Excel ↔ ZettelExcel: Dateioperationen auf dem lokalen System
+ZettelExcel ↔ Zettelstore: HTTP-Kommunikation über die öffentliche API
+4. Beschreibung der Hauptkomponenten
 
 SyncController
-Startet Import, Export, Synchronisation
-Ruft andere Teile auf
+Steuert den gesamten Ablauf von Export, Import und Synchronisation
+Ruft bei Bedarf andere Komponenten auf
 ZettelTransformer
-Wandelt Excel-Tabelle in JSON
-Wandelt JSON in Excel-Tabelle
+Wandelt Tabellen von Excel in eine strukturierte JSON-Darstellung für den Zettelstore
+Wandelt Zettel-Daten zurück in Excel-Tabellen
 ConflictResolver
-Vergleicht Excel-Version mit Zettelstore-Version
-Entscheidet, welche übernommen wird
-ZettelstoreClient
-Stellt Verbindung zum Zettelstore her
-Führt API-Aufrufe aus
+Vergleicht die Excel-Version mit der aktuellen Version im Zettelstore
+Erkennt Konflikte und fragt nach einer Entscheidung
+ZettelstoreClient (in der Adaptersicht)
+Verbindet sich mit dem Zettelstore über die REST-API
+Sendet oder empfängt Daten über HTTP
 5. Diagramme
 
-Komponentendiagramm: zeigt die drei Schichten
-Systemdiagramm: zeigt, wie Excel, Software und Zettelstore zusammenarbeiten
-Diagramme können mit https://app.diagrams.net erstellt werden.
+Empfohlene Diagramme zur Darstellung:
+
+Komponentendiagramm: zeigt die drei Schichten und deren Bestandteile
+Systemdiagramm: zeigt, wie Excel, ZettelExcel und der Zettelstore miteinander kommunizieren
+Erstellung über https://app.diagrams.net
 
 6. Architekturentscheidung (ADR)
 
-ADR 001 – Drei-Schichten-Architektur
+ADR 001 – Einsatz einer Drei-Schichten-Architektur
 Situation:
-Die Software soll Tabellen zwischen Excel und Zettelstore übertragen. Dabei sollen Daten geprüft, umgewandelt und gespeichert werden.
+ZettelExcel verarbeitet Tabellen aus Excel, wandelt sie in das Zettelstore-Format um und synchronisiert die Daten. Die Aufgaben sind technisch unterschiedlich.
 
-Kriterien:
+Bewertungskriterien:
 
-Trennung der Aufgaben
-Erweiterbarkeit
-Testbarkeit
+Trennung von Verantwortlichkeiten
+einfache Erweiterbarkeit
+geringes Fehlerrisiko
+gute Testbarkeit
 Alternativen:
 
-Zwei Schichten
-Eine große Einheit (Monolith)
+Zwei-Schichten-Modell
+Monolithische Lösung ohne Trennung
 Bewertung:
-Zwei Schichten trennen nicht klar zwischen Verarbeitung und Verbindung zum Zettelstore. Eine große Einheit ist schwer zu ändern. Drei Schichten trennen klar. Jede hat eine Aufgabe.
+Eine Zwei-Schichten-Architektur vereinfacht den Aufbau, vermischt aber Datenverarbeitung mit externer Kommunikation. Eine getrennte Adaptersicht schafft mehr Flexibilität. Die klare Trennung erhöht die Wartbarkeit.
 
 Entscheidung:
-Die Software hat drei Schichten.
+Die Anwendung verwendet eine Drei-Schichten-Architektur mit Präsentation, Logik und Adaptersicht.
 
-Folgen:
-Teile können getrennt entwickelt werden. Änderungen betreffen nur einzelne Schichten. Die Struktur bleibt erhalten.
-
+Konsequenzen:
+Die Module sind voneinander getrennt. Änderungen an einer Schicht betreffen die anderen nicht direkt. Das Projekt bleibt langfristig anpassbar.
