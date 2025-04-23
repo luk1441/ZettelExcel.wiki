@@ -23,7 +23,9 @@ Diagramm...
 
 1. Excel-Dateien (lokal)
 → Speicherung der Tabellen in .xlsx-Dateien
-→ Bearbeitbar mit Excel oder LibreOffice
+
+1. Microsoft Excel (lokal)
+→ Bearbeitung der .xlsx-Dateien
 
 1. Startsoftware (lokales Python-Programm)
 → Exportiert Tabellen aus Zettelstore in Excel-Dateien
