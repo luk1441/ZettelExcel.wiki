@@ -12,6 +12,7 @@ Die Architektur des Systems basiert auf einer Drei-Schichten-Struktur mit einer 
 
 
 Diagramm...
+![image](https://github.com/user-attachments/assets/0ed1072a-2e50-4203-8957-e4a4c330ab8b)
 
 
 
