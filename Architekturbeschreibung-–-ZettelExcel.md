@@ -38,17 +38,21 @@ ZettelExcel ↔ Zettelstore: HTTP-Kommunikation über die öffentliche API
 4. Beschreibung der Hauptkomponenten
 
 SyncController
-Steuert den gesamten Ablauf von Export, Import und Synchronisation
-Ruft bei Bedarf andere Komponenten auf
+-Steuert den gesamten Ablauf von Export, Import und Synchronisation
+-Ruft bei Bedarf andere Komponenten auf
+
 ZettelTransformer
-Wandelt Tabellen von Excel in eine strukturierte JSON-Darstellung für den Zettelstore
-Wandelt Zettel-Daten zurück in Excel-Tabellen
+-Wandelt Tabellen von Excel in eine strukturierte JSON-Darstellung für den Zettelstore
+-Wandelt Zettel-Daten zurück in Excel-Tabellen
+
 ConflictResolver
-Vergleicht die Excel-Version mit der aktuellen Version im Zettelstore
-Erkennt Konflikte und fragt nach einer Entscheidung
+-Vergleicht die Excel-Version mit der aktuellen Version im Zettelstore
+-Erkennt Konflikte und fragt nach einer Entscheidung
+
 ZettelstoreClient (in der Adaptersicht)
-Verbindet sich mit dem Zettelstore über die REST-API
-Sendet oder empfängt Daten über HTTP
+-Verbindet sich mit dem Zettelstore über die REST-API
+-Sendet oder empfängt Daten über HTTP
+
 5. Diagramme
 
 Empfohlene Diagramme zur Darstellung:
