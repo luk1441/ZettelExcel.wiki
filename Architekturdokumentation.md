@@ -14,8 +14,15 @@
 ### UML-Komponenten-Diagramm (Beschreibung):
 
 
-
+Diagramm...
 
 
 
 ## ### 2. Systemaufbau (Deployment & Komponenten)
+Beteiligte Systeme:
+Client / Web-UI: Zugriff durch Benutzer
+ZettelExcel-Backend: Webserver (z. B. mit Flask oder FastAPI), zentraler Teil der Anwendung
+Excel-Dateien: lokal erzeugt/editiert
+Zettelstore: Datenquelle/-ziel (Dateisystem oder über REST/GraphQL ansprechbar)
+
+Diagramm......
