@@ -20,10 +20,21 @@ Diagramm...
 
 
 ## ### 2. Systemaufbau (Deployment & Komponenten)
-### Beteiligte Systeme:
-- Client / Web-UI: Zugriff durch Benutzer
-- ZettelExcel-Backend: Webserver (z. B. mit Flask oder FastAPI), zentraler Teil der Anwendung
-- Excel-Dateien: lokal erzeugt/editiert
-- Zettelstore: Datenquelle/-ziel (Dateisystem oder über REST/GraphQL ansprechbar)
+1. Zettelstore (externes System)
+→ Stellt über eine REST-API Tabelleninhalte zur Verfügung (Zettel, Inhalt, Metadaten)
+→ Empfangsbereit für aktualisierte Daten via PUT/PATCH
+
+1. Excel-Dateien (lokal)
+→ Speicherung der Tabellen in .xlsx-Dateien
+→ Bearbeitbar mit Excel oder LibreOffice
+
+1. Startsoftware (lokales Python-Programm)
+→ Exportiert Tabellen aus Zettelstore in Excel-Dateien
+
+1. Endsoftware (lokales Python-Programm)
+→ Importiert Änderungen aus Excel-Dateien zurück in den Zettelstore
+
+1. Benutzer (lokal, CLI)
+→ Steuert beide Programme über die Konsole
 
 Diagramm......
