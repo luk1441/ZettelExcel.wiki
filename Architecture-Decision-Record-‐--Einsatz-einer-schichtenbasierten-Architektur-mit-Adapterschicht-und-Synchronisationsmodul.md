@@ -23,6 +23,6 @@ Die zu entwickelnde Software ZettelExcel soll Daten zwischen einem Zettelstore u
 - Wir setzen auf eine schichtenbasierte Architektur mit Adaptern, ergänzt durch ein dediziertes Synchronisationsmodul zur bidirektionalen Datenübertragung. Die Adapterschnittstellen entkoppeln die Anwendung von Excel und Zettelstore, wodurch spätere Erweiterungen möglich sind.
 
 ### 6. Konsequenzen
-- Leichtere Erweiterung auf andere Dateiformate (z. B. CSV, Google Sheets).
+- Leichtere Erweiterung auf andere Dateiformate (z. B. CSV).
 - Bessere Testbarkeit durch isolierte Komponenten.
 - Erhöhte Komplexität beim initialen Architekturentwurf.
