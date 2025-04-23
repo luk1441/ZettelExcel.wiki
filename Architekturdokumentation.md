@@ -1,5 +1,5 @@
 ### Architekturansatz:
-- Wir verwenden eine schichtenbasierte Architektur (Layered Architecture), ergänzt durch eine Adapter-Schicht, um die Interoperabilität zwischen dem Zettelstore und Microsoft Excel zu ermöglichen.
+- ZettelExcel ist eine Anwendung zur Synchronisation von Tabellen zwischen dem Zettelstore und Microsoft Excel. Nutzerinnen und Nutzer können Tabellen-Zettel aus dem Zettelstore in eine Excel-Datei exportieren, dort bearbeiten und anschließend in den Zettelstore zurückübertragen. Die Architektur des Systems basiert auf einer Drei-Schichten-Struktur mit einer klaren Trennung zwischen Präsentation, Verarbeitung und Kommunikation mit externen Systemen. Sie dient als Referenz für Implementierung, Wartung und Weiterentwicklung.
 
 ### Architekturschichten:
 1. Präsentationsschicht         ← CLI: Nutzerinteraktion (main.py)
