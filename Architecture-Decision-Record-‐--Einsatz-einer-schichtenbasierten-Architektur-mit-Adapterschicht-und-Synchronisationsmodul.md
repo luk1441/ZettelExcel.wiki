@@ -7,6 +7,7 @@ Die zu entwickelnde Software ZettelExcel soll Daten zwischen einem Zettelstore u
 - Wiederverwendbarkeit
 - Testbarkeit
 - Erweiterbarkeit
+- Trennung von Anwendung und Technik
 
 ### 3. Alternativen
 - Monolithische Architektur mit direkt eingebundenem Excel- und Zettelstore-Zugriff
