@@ -1,6 +1,6 @@
 ### Architekturansatz:
 - ZettelExcel ist eine Anwendung zur Konvertierung von einer oder mehrerer Tabellen eines Zettels in eine Excel-Datei, um diese mit dem Programm "Microsoft Excel" bearbeiten zu können. Benutzer können Tabellen-Zettel aus dem Zettelstore in eine Excel-Datei exportieren. Diese wird dann von Microsoft Excel ausgeführt und kann von dort aus auch bearbeitet werden. Anschließend kann die bearbeitete Datei wieder in den jeweiligen Zettel geschrieben und in den Zettelstore zurück übertragen werden. 
-Die Architektur des Systems basiert auf einer Drei-Schichten-Struktur mit einer Trennung zwischen Präsentation, Verarbeitung und Kommunikation mit externen Systemen. Sie dient als Referenz für Implementierung, Wartung und Weiterentwicklung.
+Die Architektur des Systems basiert auf einer Drei-Schichten-Struktur mit einer Trennung zwischen Präsentation, Verarbeitung und Kommunikation mit externen Systemen, welche im Folgenden Absatz beschrieben werden. Sie dient als Referenz für Implementierung, Wartung und Weiterentwicklung.
 
 ### Architekturschichten:
 1. Präsentationsschicht                               ← CLI: Nutzerinteraktion (main.py)
