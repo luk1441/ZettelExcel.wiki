@@ -2,9 +2,11 @@
 Die zu entwickelnde Software ZettelExcel soll Daten zwischen einem Zettelstore und Microsoft Excel synchronisieren. Dabei muss sowohl ein Datenexport als auch ein Datenimport möglich sein, einschließlich Verarbeitung und Validierung.
 
 ### 2. Bewertungskriterien
+- Implementierbarkeit
 - Wartbarkeit
 - Wiederverwendbarkeit
 - Testbarkeit
+- Erweiterbarkeit
 
 ### 3. Alternativen
 - Monolithische Architektur mit direkt eingebundenem Excel- und Zettelstore-Zugriff
